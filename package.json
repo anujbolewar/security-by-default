@@ -1,0 +1,68 @@
+{
+  "name": "@security-by-default/monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Developer-first runtime application security framework",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/security-by-default.git"
+  },
+  "author": "Security-by-Default Contributors",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "core",
+    "sdk/*",
+    "cli",
+    "telemetry",
+    "dashboard/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "test:core": "npm test --workspace=core",
+    "test:sdk": "npm test --workspace=sdk/*",
+    "test:examples": "npm test --workspace=examples/*",
+    "test:coverage": "npm run test:coverage --workspaces",
+    "lint": "eslint . --ext .js,.ts",
+    "lint:fix": "eslint . --ext .js,.ts --fix",
+    "format": "prettier --write \"**/*.{js,ts,json,md}\"",
+    "format:check": "prettier --check \"**/*.{js,ts,json,md}\"",
+    "benchmark": "node benchmarks/run.js",
+    "clean": "npm run clean --workspaces && rm -rf node_modules",
+    "dev": "npm run dev --workspaces --if-present",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.50.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.28.0",
+    "husky": "^8.0.0",
+    "lint-staged": "^14.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "keywords": [
+    "security",
+    "rasp",
+    "runtime-protection",
+    "application-security",
+    "owasp",
+    "sql-injection",
+    "xss",
+    "csrf",
+    "api-security",
+    "middleware",
+    "express",
+    "fastify",
+    "fastapi",
+    "django"
+  ]
+}
