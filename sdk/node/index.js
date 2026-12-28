@@ -1,5 +1,7 @@
 'use strict';
 
+const controls = require('./controls');
+
 const rules = [
   ['xss', /<\s*(?:script\b|(?:svg|img|iframe)\b[^>]*\bon[a-z]+\s*=)/i, 0.9],
   ['sql-injection', /\bunion\s+(?:all\s+)?select\b/i, 0.8],
@@ -49,7 +51,7 @@ class SecurityEngine {
   constructor(options = {}) {
     const { mode = 'protect', riskThreshold = 0.7, onEvent = defaultReporter } = options;
     for (const key of Object.keys(options)) {
-      if (!['mode', 'riskThreshold', 'onEvent'].includes(key)) {
+      if (!['mode', 'riskThreshold', 'onEvent', 'rateLimit', 'csrfOrigins', 'csrfToken'].includes(key)) {
         throw new TypeError('Unknown security option: ' + key);
       }
     }
@@ -58,15 +60,17 @@ class SecurityEngine {
       throw new RangeError('riskThreshold must be between 0 and 1');
     }
     if (typeof onEvent !== 'function') throw new TypeError('Invalid onEvent');
+    this.check = controls(options);
     this.options = Object.freeze({ mode, riskThreshold, onEvent });
   }
 
   middleware() {
     const { mode, riskThreshold, onEvent } = this.options;
+    const check = this.check;
     return function security(req, res, next) {
       res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-      const finding = inspect(req);
+      const finding = check(req) || inspect(req);
       if (!finding) return next();
 
       const blocked = mode === 'protect' && finding.risk >= riskThreshold;
@@ -77,7 +81,9 @@ class SecurityEngine {
         defaultReporter(event);
       }
       if (!blocked) return next();
-      res.statusCode = finding.rule === 'inspection-limit' ? 413
+      if (finding.retryAfter) res.setHeader('Retry-After', String(finding.retryAfter));
+      res.statusCode = finding.retryAfter ? 429
+        : finding.rule === 'inspection-limit' ? 413
         : finding.rule === 'malformed-path' ? 400 : 403;
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
       res.setHeader('Cache-Control', 'no-store');

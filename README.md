@@ -1,11 +1,14 @@
-# Security-by-Default
+# Security by Default
 
-> **Implementation status**  
-> The [Node.js SDK](sdk/node/README.md) is an experimental Express middleware package. See its README for local installation, tests and limits. The broader architecture, performance figures and feature lists below describe project goals.
+**0.2 developer preview** · Request controls for Express, FastAPI, Django ASGI and Flask.
 
-**A runtime application security framework that detects and prevents attacks at the application layer.**
+[SDK installation and examples](sdk/README.md) · [Product site source](site/) · [Comparison and deployment notes](research/product.md)
 
----
+Start in monitor mode to see request decisions without rejecting traffic. Switch to protect after reviewing events. Protect is the default. The SDKs apply per-process rate limits, optional trusted-origin and session-token checks, two response headers and selected input patterns. Keep application-level security controls. Review the [Node.js](sdk/node/README.md) and [Python](sdk/python/README.md) limits before deploying.
+
+## Design and roadmap
+
+The following describes the broader vision. Performance figures are targets, and unimplemented features and package names are proposals.
 
 ## Problem
 
@@ -109,7 +112,7 @@ This is **not**:
 
 ### Install the Express SDK locally
 
-From the repository root, run `npm pack --workspace=sdk/node`. Install the generated tarball in your Express application with `npm install /path/to/security-by-default-node-0.1.0.tgz`.
+From the repository root, run `npm pack --workspace=sdk/node`. Install the generated tarball in your Express application with `npm install /path/to/security-by-default-node-0.2.0.tgz`.
 
 ```js
 const express = require('express');
@@ -194,11 +197,12 @@ const security = new SecurityEngine({
 **Goal:** Core functionality for Node.js
 
 - [x] Core detection engine (SQL injection, XSS, CSRF)
-- [x] Node.js SDK (Express, Fastify)
-- [x] CLI tooling (init, scan)
+- [x] Express SDK
+- [ ] Fastify SDK
+- [ ] CLI tooling (init, scan)
 - [x] Console telemetry
-- [ ] Documentation and examples
-- [ ] Unit and integration tests
+- [x] Documentation and examples
+- [x] Unit and integration tests
 
 **Status:** In progress
 
@@ -207,7 +211,7 @@ const security = new SecurityEngine({
 ### v0.2 (Q2 2026) — Multi-Language
 **Goal:** Expand language support
 
-- [ ] Python SDK (FastAPI, Django, Flask)
+- [x] Python SDK (FastAPI, Django, Flask)
 - [ ] Go SDK (Gin, Echo)
 - [ ] OpenTelemetry integration
 - [ ] Performance benchmarks

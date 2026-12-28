@@ -51,3 +51,29 @@ for (const options of [{ mode: 'typo' }, { riskThreshold: NaN }, { policy: true 
   try { new SecurityEngine(options); } catch { rejected = true; }
   check(rejected, 'invalid ' + Object.keys(options)[0]);
 }
+
+const origin = 'https://shop.example';
+const post = { method: 'POST', headers: { origin, 'x-csrf-token': 'match' } };
+const csrf = { csrfOrigins: [origin], csrfToken: () => 'match' };
+check(run(post, csrf).status === 200, 'session token');
+check(run({ method: 'POST' }, csrf).status === 403, 'missing origin');
+check(run({ method: 'PUT', headers: { origin } }, csrf).status === 403, 'missing token');
+check(run(post, { ...csrf, csrfToken: () => 'other' }).status === 403, 'wrong token');
+check(run(post, { csrfOrigins: ['https://other.example'] }).status === 403, 'wrong origin');
+check(run({ method: 'GET' }, csrf).status === 200, 'safe request');
+check(run({ method: 'DELETE' }, { ...csrf, mode: 'monitor' }).status === 200, 'monitor csrf');
+const original = Date.now;
+let now = 100;
+Date.now = () => now;
+const guard = new SecurityEngine({ rateLimit: { max: 1, windowMs: 1000 }, onEvent() {} });
+function visit(ip, mode = guard) {
+  const res = { setHeader(k, v) { this[k] = v; }, end() {} };
+  mode.middleware()({ ip }, res, () => { res.statusCode = 200; });
+  return res;
+}
+check(visit('a').statusCode === 200 && visit('b').statusCode === 200, 'distinct clients');
+const denied = visit('a');
+check(denied.statusCode === 429 && denied['Retry-After'] === '1', 'rate limit');
+now += 1000;
+check(visit('a').statusCode === 200, 'rate reset');
+Date.now = original;

@@ -1,6 +1,6 @@
 {
   "name": "@security-by-default/node",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Bounded request inspection and response headers for Express",
   "license": "Apache-2.0",
   "repository": {
@@ -12,6 +12,7 @@
   "types": "index.d.ts",
   "files": [
     "index.js",
+    "controls.js",
     "index.d.ts",
     "LICENSE"
   ],
