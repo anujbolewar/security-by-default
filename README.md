@@ -1,5 +1,8 @@
 # Security-by-Default
 
+> **Implementation status**  
+> The [Node.js SDK](sdk/node/README.md) is an experimental Express middleware package. See its README for local installation, tests and limits. The broader architecture, performance figures and feature lists below describe project goals.
+
 **A runtime application security framework that detects and prevents attacks at the application layer.**
 
 ---
@@ -104,36 +107,25 @@ This is **not**:
 
 ## Developer Experience
 
-### Installation
+### Install the Express SDK locally
 
-**Node.js:**
-```bash
-npm install @security-by-default/node
-```
+From the repository root, run `npm pack --workspace=sdk/node`. Install the generated tarball in your Express application with `npm install /path/to/security-by-default-node-0.1.0.tgz`.
 
-**Python:**
-```bash
-pip install security-by-default
-```
-
-### Integration
-
-**Express.js (Node.js):**
-```javascript
+```js
 const express = require('express');
 const { SecurityEngine } = require('@security-by-default/node');
-
 const app = express();
-const security = new SecurityEngine({
-  mode: 'protect',              // 'monitor' or 'protect'
-  policies: ['owasp-top-10'],   // Built-in policies
-  riskThreshold: 0.7            // Block if risk > 0.7
-});
-
-app.use(security.middleware());
-
+app.use(express.json({ limit: '32kb' }));
+app.use(new SecurityEngine({ mode: 'monitor' }).middleware());
+app.get('/', (req, res) => res.send('Hello'));
 app.listen(3000);
 ```
+
+See the [SDK guide](sdk/node/README.md) for protect mode, supported rules and a standalone smoke test.
+
+### Planned integrations and configuration examples
+
+The following examples are design proposals for future releases.
 
 **FastAPI (Python):**
 ```python
