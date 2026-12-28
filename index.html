@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security by Default · Request controls for Node.js and Python</title>
+<meta name="description" content="Try a request simulator and integrate rate limits, CSRF checks and request inspection into Express, FastAPI, Django ASGI and Flask.">
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#"><svg width="33" height="38" viewBox="0 0 36 40" aria-hidden="true"><path fill="#12594e" d="M1 7 18 1 35 7V18Q35 32 18 39Q1 32 1 18Z"/><path fill="none" stroke="#cefa82" stroke-width="4" d="m9 19 6 6 12-13"/></svg>Security by Default</a>
+<nav><a href="#uses">Use cases</a><a href="#setup">Quickstart</a><a href="#fit">Compare</a></nav>
+<a class="repo" href="https://github.com/anujbolewar/security-by-default/tree/feat/node-security-middleware">GitHub →</a>
+</div></header>
+<main>
+<div class="wrap hero">
+<div class="pitch">
+<div class="label"><i></i> V0.2.0 &nbsp; / &nbsp; DEVELOPER PREVIEW</div>
+<h1>Know what<br> reaches<br><em>your routes.</em></h1>
+<p>See which requests look risky before you block them. Add rate limits, CSRF checks and input inspection to your Node.js or Python app.</p>
+<a class="primary" href="#setup">Get started <span>→</span></a>
+<a class="under" href="#uses">Explore use cases ↓</a>
+</div>
+<section class="panel" id="demo" aria-label="Request simulator">
+<div class="panelhead"><strong>Request simulator</strong><small>LOCAL DEMO</small></div>
+<div class="pad"><div class="row"><label for="case">01 &nbsp; REQUEST</label><div class="switch"><button id="monitor" aria-pressed="false">Monitor</button><button id="protect" aria-pressed="true">Protect</button></div></div>
+<select id="case">
+<option>Profile update · untrusted origin</option>
+<option>Profile update · trusted origin</option>
+<option>Password reset · over limit</option>
+<option>Search · script marker</option>
+</select>
+<code id="request"></code>
+<div class="flow" aria-hidden="true">
+<div><b>→</b>Client</div><div class="wire"></div><div><b class="gate">✓</b>Middleware</div><div class="wire final"></div><div class="app"><b>{ }</b>Route</div>
+</div>
+<div class="out" aria-live="polite"><div class="row"><strong id="result"></strong><small id="tag"></small></div><p id="why"></p></div>
+</div></section>
+</div>
+<div class="strip"><div class="wrap bar"><small>WORKS WITH</small><b>Express</b><b>FastAPI</b><b>Django <sub>ASGI</sub></b><b>Flask</b></div></div>
+<section class="wrap block" id="uses">
+<div class="label">01 &nbsp; / &nbsp; USE CASES</div><h2>Where a request can stop</h2>
+<div class="grid">
+<article><small>429 &nbsp; / &nbsp; RATE LIMIT</small><h3>Password resets</h3><p>Set a budget of five attempts per address each minute. The sixth request in that window gets a retry time before your app sends another email.</p><button data-case="2">Simulate the sixth request →</button></article>
+<article><small>403 &nbsp; / &nbsp; CSRF</small><h3>Account changes</h3><p>Allow writes from your storefront’s origin. A form sent from another site stops before it can change a shipping address. Add a session token for a second check.</p><button data-case="0">Try a cross-site form →</button></article>
+<article><small>403 &nbsp; / &nbsp; INSPECTION</small><h3>Search inputs</h3><p>A script tag in a search can be suspicious or part of a developer’s question. Start in monitor mode to see how often a rule flags legitimate requests.</p><button data-case="3">See a monitor event →</button></article>
+</div></section>
+<section id="setup"><div class="wrap block setup">
+<div><div class="label">02 &nbsp; / &nbsp; QUICKSTART</div><h2>Start in monitor mode.</h2><p>Use a local checkout of the <a href="https://github.com/anujbolewar/security-by-default/tree/feat/node-security-middleware">SDK branch</a>. This preview requires repository access. Packages are available from source only.</p>
+<p>Run the install command from your app directory, replacing the path. Change the example origin to your own. Look for events in server logs before switching to protect.</p>
+<p>Expected event for a write from a different origin</p><code>{ "rule": "csrf", "risk": 1, "blocked": false }</code></div>
+<div class="snippet"><div class="tabs"><button aria-pressed="true">Express</button><button>FastAPI</button><button>Django</button><button>Flask</button></div>
+<div class="row"><small>INSTALL</small><button class="copy" data-id="install">Copy</button></div><pre id="install"></pre>
+<div class="row"><small>APPLICATION</small><button class="copy" data-id="source">Copy</button></div><pre id="source"></pre></div>
+</div></section>
+<section id="fit" class="wrap block"><div class="label">03 &nbsp; / &nbsp; FIELD GUIDE</div><h2>Is it a fit for your stack?</h2>
+<div class="compare"><b>Choose this preview</b><p>For small HTTP APIs that want the same monitor-to-protect workflow in Express and Python. Events contain a rule, score and decision without including raw request content. Both SDKs use only their runtime’s standard library.</p></div>
+<div class="compare"><b>Keep specialist tools</b><p><a href="https://helmetjs.github.io/">Helmet</a> offers broader header policies including CSP. <a href="https://express-rate-limit.mintlify.app/overview">express-rate-limit</a> supports external stores for shared limits. This SDK sets two headers and counts per process. Avoid applying duplicate limits.</p></div>
+<div class="compare"><b>Before going live</b><p>Default protect mode allows 100 requests per client address per 60-second window before throttling. Configure proxy trust and test real traffic. Origin checks are opt-in. Keep <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">framework CSRF defenses</a>, output encoding and parameterized queries. Pattern matches can miss threats or reject valid input.</p></div>
+<div class="compare"><b>Know the limits</b><p>Both SDKs cap inspection around 64 KiB with different counting rules. Large requests can get a 413 in protect mode. Use separate upload routes. The simulator illustrates selected outcomes in your browser and sends no requests to an API.</p></div>
+</section></main>
+<footer><div class="wrap bar">Security by Default <small>APACHE 2.0 &nbsp; / &nbsp; V0.2.0</small><a href="#">Back to top ↑</a></div></footer>
+</body></html>
