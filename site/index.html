@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security by Default · Request controls for Node.js and Python</title>
 <meta name="description" content="Try a request simulator and integrate rate limits, CSRF checks and request inspection into Express, FastAPI, Django ASGI and Flask.">
-<link rel="stylesheet" href="style.css?v=3"><script defer src="app.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=4"><script defer src="app.js?v=4"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -22,8 +22,6 @@
 <button aria-pressed="true">Express <span>npm</span></button><button>FastAPI <span>pip</span></button><button>Django <span>pip</span></button><button>Flask <span>pip</span></button>
 </div>
 <div class="command"><span aria-hidden="true">$</span><code id="command" aria-live="polite"></code><button class="copy" data-id="command" aria-live="polite">Copy</button></div>
-<div class="prereq">Private preview · GitHub access required. <button class="copy" data-id="clone">Copy clone command</button></div>
-<code hidden id="clone">git clone --depth 1 --branch feat/node-security-middleware https://github.com/anujbolewar/security-by-default.git ../security-by-default</code>
 <p id="hint"></p>
 <a class="primary" href="#setup">View example <span>→</span></a>
 <a class="under" href="#demo">Try the simulator ↓</a>
@@ -54,8 +52,8 @@
 <article><small>403 &nbsp; / &nbsp; INSPECTION</small><h3>Search inputs</h3><p>A script tag in a search can be suspicious or part of a developer’s question. Start in monitor mode to see how often a rule flags legitimate requests.</p><button data-case="3">See a monitor event →</button></article>
 </div></section>
 <section id="setup"><div class="wrap block setup">
-<div><div class="label">02 &nbsp; / &nbsp; QUICKSTART</div><h2>Start in monitor mode.</h2><p>Use a local checkout of the <a href="https://github.com/anujbolewar/security-by-default/tree/feat/node-security-middleware">SDK branch</a>. This preview requires repository access. Packages are available from source only.</p>
-<p>From your app directory, run the <a href="#get">clone command</a> once, then the install command. Skip cloning if the SDK is already in the sibling security-by-default folder. Change the example origin to your own. Look for events in server logs before switching to protect.</p>
+<div><div class="label">02 &nbsp; / &nbsp; QUICKSTART</div><h2>Start in monitor mode.</h2><p>Install the v0.2.0 package directly from GitHub Pages. View the <a href="https://github.com/anujbolewar/security-by-default/tree/feat/node-security-middleware">SDK source</a>.</p>
+<p>Run the install command in your app directory, then add the middleware before your routes. Change the example origin to your own. Look for events in server logs before switching to protect.</p>
 <p>Expected event for a write from a different origin</p><code>{ "rule": "csrf", "risk": 1, "blocked": false }</code></div>
 <div class="snippet"><div class="tabs"><button aria-pressed="true">Express</button><button>FastAPI</button><button>Django</button><button>Flask</button></div>
 <div class="row"><small>INSTALL</small><button class="copy" data-id="install">Copy</button></div><pre id="install"></pre>

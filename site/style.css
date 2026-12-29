@@ -105,12 +105,8 @@ select{font-size:14px;padding:10px 4px}
 .command code{font-size:clamp(16px,1.52vw,22px);text-align:left;user-select:all;line-height:1.45}
 .command span{font:24px monospace;color:var(--lime)}
 .command button{background:var(--lime);color:var(--ink);font-size:16px;min-width:100px;padding:15px;margin-left:8px;border-radius:8px}
-.prereq,#hint{font-size:14px;line-height:1.55}
-.prereq{margin-top:18px}
-.prereq button{padding:0 4px;color:var(--green);text-decoration:underline;text-underline-offset:3px;font-size:14px}
-#hint{margin:4px auto 24px}
-#clone[hidden]{display:none}
-#clone{padding:12px;background:#e7efe3}
+#hint{font-size:14px;line-height:1.55;margin:18px auto 24px}
+.command code{font-size:clamp(16px,1.32vw,19px)}
 .playground{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:7%;border-top:1px solid var(--line);padding:66px 0}
 .playground h2{margin-bottom:20px}
 @media(max-width:850px){

@@ -78,14 +78,15 @@ const tabs = document.querySelectorAll('.tabs button, .choices button');
 function select(i) {
   tabs.forEach((button, j) => { button.ariaPressed = String(i === j % examples.length); });
   const framework = ['express', 'fastapi', 'django', 'flask'][i];
-  const command = i ? 'python -m pip install ' + framework + ' ../security-by-default/sdk/python'
-    : 'npm install express ../security-by-default/sdk/node --install-links';
+  const base = 'https://anujbolewar.github.io/security-by-default/v0.2.0/';
+  const command = i ? 'python -m pip install ' + framework + ' ' + base + 'security_by_default-0.2.0-py3-none-any.whl'
+    : 'npm install express ' + base + 'node.tgz';
   $('#command').textContent = $('#install').textContent = command;
-  $('#hint').textContent = 'In your app folder, clone once, then install. ' +
+  $('#hint').textContent = 'Run in your app folder. No clone needed. ' +
     (i ? 'Use a Python 3.10+ virtual environment.' : 'Requires Node.js 18+ and npm 9+.');
   $('#source').textContent = examples[i];
   document.querySelectorAll('.copy').forEach(button => {
-    button.textContent = button.dataset.id === 'clone' ? 'Copy clone command' : 'Copy';
+    button.textContent = 'Copy';
   });
 }
 tabs.forEach((button, i) => { button.onclick = () => select(i % examples.length); });
@@ -100,7 +101,7 @@ document.querySelectorAll('.copy').forEach(button => {
     try {
       await navigator.clipboard.writeText(value);
       if (value !== field.textContent) return;
-      button.textContent = button.dataset.id === 'clone' ? 'Clone command copied' : 'Copied!';
+      button.textContent = 'Copied!';
     } catch {
       field.hidden = false;
       window.getSelection().selectAllChildren(field);
