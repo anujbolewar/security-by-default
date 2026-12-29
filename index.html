@@ -4,23 +4,31 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security by Default · Request controls for Node.js and Python</title>
 <meta name="description" content="Try a request simulator and integrate rate limits, CSRF checks and request inspection into Express, FastAPI, Django ASGI and Flask.">
-<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=3"><script defer src="app.js?v=3"></script>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#"><svg width="33" height="38" viewBox="0 0 36 40" aria-hidden="true"><path fill="#12594e" d="M1 7 18 1 35 7V18Q35 32 18 39Q1 32 1 18Z"/><path fill="none" stroke="#cefa82" stroke-width="4" d="m9 19 6 6 12-13"/></svg>Security by Default</a>
-<nav><a href="#uses">Use cases</a><a href="#setup">Quickstart</a><a href="#fit">Compare</a></nav>
+<nav><a href="#get">Install</a><a href="#uses">Use cases</a><a href="#setup">Quickstart</a><a href="#fit">Compare</a></nav>
 <a class="repo" href="https://github.com/anujbolewar/security-by-default/tree/feat/node-security-middleware">GitHub →</a>
 </div></header>
 <main>
-<div class="wrap hero">
+<div class="wrap hero" id="get">
 <div class="pitch">
 <div class="label"><i></i> V0.2.0 &nbsp; / &nbsp; DEVELOPER PREVIEW</div>
-<h1>Know what<br> reaches<br><em>your routes.</em></h1>
+<h1>Know what reaches <em>your routes.</em></h1>
 <p>See which requests look risky before you block them. Add rate limits, CSRF checks and input inspection to your Node.js or Python app.</p>
-<a class="primary" href="#setup">Get started <span>→</span></a>
-<a class="under" href="#uses">Explore use cases ↓</a>
+<div class="choices" role="group" aria-label="Choose your framework">
+<button aria-pressed="true">Express <span>npm</span></button><button>FastAPI <span>pip</span></button><button>Django <span>pip</span></button><button>Flask <span>pip</span></button>
 </div>
+<div class="command"><span aria-hidden="true">$</span><code id="command" aria-live="polite"></code><button class="copy" data-id="command" aria-live="polite">Copy</button></div>
+<div class="prereq">Private preview · GitHub access required. <button class="copy" data-id="clone">Copy clone command</button></div>
+<code hidden id="clone">git clone --depth 1 --branch feat/node-security-middleware https://github.com/anujbolewar/security-by-default.git ../security-by-default</code>
+<p id="hint"></p>
+<a class="primary" href="#setup">View example <span>→</span></a>
+<a class="under" href="#demo">Try the simulator ↓</a>
+</div></div>
+<div class="wrap playground"><div><div class="label">INTERACTIVE DEMO</div><h2>Follow a request.</h2><p>Choose a scenario and switch between monitor and protect. See what gets logged, what gets blocked and what reaches your route.</p></div>
 <section class="panel" id="demo" aria-label="Request simulator">
 <div class="panelhead"><strong>Request simulator</strong><small>LOCAL DEMO</small></div>
 <div class="pad"><div class="row"><label for="case">01 &nbsp; REQUEST</label><div class="switch"><button id="monitor" aria-pressed="false">Monitor</button><button id="protect" aria-pressed="true">Protect</button></div></div>
@@ -47,7 +55,7 @@
 </div></section>
 <section id="setup"><div class="wrap block setup">
 <div><div class="label">02 &nbsp; / &nbsp; QUICKSTART</div><h2>Start in monitor mode.</h2><p>Use a local checkout of the <a href="https://github.com/anujbolewar/security-by-default/tree/feat/node-security-middleware">SDK branch</a>. This preview requires repository access. Packages are available from source only.</p>
-<p>Run the install command from your app directory, replacing the path. Change the example origin to your own. Look for events in server logs before switching to protect.</p>
+<p>From your app directory, run the <a href="#get">clone command</a> once, then the install command. Skip cloning if the SDK is already in the sibling security-by-default folder. Change the example origin to your own. Look for events in server logs before switching to protect.</p>
 <p>Expected event for a write from a different origin</p><code>{ "rule": "csrf", "risk": 1, "blocked": false }</code></div>
 <div class="snippet"><div class="tabs"><button aria-pressed="true">Express</button><button>FastAPI</button><button>Django</button><button>Flask</button></div>
 <div class="row"><small>INSTALL</small><button class="copy" data-id="install">Copy</button></div><pre id="install"></pre>
