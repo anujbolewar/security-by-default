@@ -1,8 +1,14 @@
-# Security-by-Default
+# Security by Default
 
-**A runtime application security framework that detects and prevents attacks at the application layer.**
+**0.2 developer preview** · Request controls for Express, FastAPI, Django ASGI and Flask.
 
----
+[SDK installation and examples](sdk/README.md) · [Product site source](site/) · [Comparison and deployment notes](research/product.md)
+
+Start in monitor mode to see request decisions without rejecting traffic. Switch to protect after reviewing events. Protect is the default. The SDKs apply per-process rate limits, optional trusted-origin and session-token checks, two response headers and selected input patterns. Keep application-level security controls. Review the [Node.js](sdk/node/README.md) and [Python](sdk/python/README.md) limits before deploying.
+
+## Design and roadmap
+
+The following describes the broader vision. Performance figures are targets, and unimplemented features and package names are proposals.
 
 ## Problem
 
@@ -104,36 +110,25 @@ This is **not**:
 
 ## Developer Experience
 
-### Installation
+### Install the Express SDK locally
 
-**Node.js:**
-```bash
-npm install @security-by-default/node
-```
+From the repository root, run `npm pack --workspace=sdk/node`. Install the generated tarball in your Express application with `npm install /path/to/security-by-default-node-0.2.0.tgz`.
 
-**Python:**
-```bash
-pip install security-by-default
-```
-
-### Integration
-
-**Express.js (Node.js):**
-```javascript
+```js
 const express = require('express');
 const { SecurityEngine } = require('@security-by-default/node');
-
 const app = express();
-const security = new SecurityEngine({
-  mode: 'protect',              // 'monitor' or 'protect'
-  policies: ['owasp-top-10'],   // Built-in policies
-  riskThreshold: 0.7            // Block if risk > 0.7
-});
-
-app.use(security.middleware());
-
+app.use(express.json({ limit: '32kb' }));
+app.use(new SecurityEngine({ mode: 'monitor' }).middleware());
+app.get('/', (req, res) => res.send('Hello'));
 app.listen(3000);
 ```
+
+See the [SDK guide](sdk/node/README.md) for protect mode, supported rules and a standalone smoke test.
+
+### Planned integrations and configuration examples
+
+The following examples are design proposals for future releases.
 
 **FastAPI (Python):**
 ```python
@@ -202,11 +197,12 @@ const security = new SecurityEngine({
 **Goal:** Core functionality for Node.js
 
 - [x] Core detection engine (SQL injection, XSS, CSRF)
-- [x] Node.js SDK (Express, Fastify)
-- [x] CLI tooling (init, scan)
+- [x] Express SDK
+- [ ] Fastify SDK
+- [ ] CLI tooling (init, scan)
 - [x] Console telemetry
-- [ ] Documentation and examples
-- [ ] Unit and integration tests
+- [x] Documentation and examples
+- [x] Unit and integration tests
 
 **Status:** In progress
 
@@ -215,7 +211,7 @@ const security = new SecurityEngine({
 ### v0.2 (Q2 2026) — Multi-Language
 **Goal:** Expand language support
 
-- [ ] Python SDK (FastAPI, Django, Flask)
+- [x] Python SDK (FastAPI, Django, Flask)
 - [ ] Go SDK (Gin, Echo)
 - [ ] OpenTelemetry integration
 - [ ] Performance benchmarks
